@@ -48,6 +48,15 @@ App 3 URL. You have more information about how to configure your environment in
 the
 [Developer Portal: Setup guide for plugin developers](https://developer.pexip.com/docs/plugins/webapp-3/setup-guide-for-plugin-developers).
 
+## Run tests
+
+Tests use [Vitest](https://vitest.dev) and live next to the source files with
+the `.test.ts` suffix:
+
+```bash
+$ npm test
+```
+
 ## Build for production
 
 To create a package, you will need to first install all the dependencies:
