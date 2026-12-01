@@ -1,7 +1,7 @@
 {
   "name": "plugin-template",
   "version": "1.0.0",
-  "description": "",
+  "description": "Template for creating Pexip Web App 3 plugins",
   "main": "index.js",
   "scripts": {
     "start": "vite",
