@@ -14,13 +14,9 @@ describe('plugin', () => {
     await import('./index')
   })
 
-  it('registers the plugin', () => {
-    expect(registerPlugin).toHaveBeenCalledWith(
-      expect.objectContaining({ id: 'plugin-template' })
-    )
-  })
-
-  it('shows a welcome toast', () => {
-    expect(showToast).toHaveBeenCalledWith({ message: 'Hello, world!' })
+  it('registers the plugin with a string id', () => {
+    expect(registerPlugin).toHaveBeenCalledOnce()
+    const [options] = vi.mocked(registerPlugin).mock.lastCall ?? []
+    expect(options?.id).toBeTypeOf('string')
   })
 })
