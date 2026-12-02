@@ -2,15 +2,16 @@
   "name": "plugin-template",
   "version": "1.0.0",
   "description": "Template for creating Pexip Web App 3 plugins",
-  "main": "index.js",
   "scripts": {
     "start": "vite",
     "build": "tsc --noEmit && vite build",
     "test": "vitest run",
-    "lint": "eslint ."
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check ."
   },
   "keywords": [],
-  "author": "",
+  "author": "Pexip AS",
   "license": "Apache-2.0",
   "type": "module",
   "dependencies": {
