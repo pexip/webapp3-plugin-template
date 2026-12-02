@@ -3,7 +3,7 @@ name: Build Plugin
 on:
   push:
     tags:
-      - '*'
+      - 'v*'
 
 permissions:
   contents: read
@@ -23,7 +23,13 @@ jobs:
           node-version: '26.14.0'
 
       - name: Install Dependencies
-        run: npm install
+        run: npm ci
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Test
+        run: npm test
 
       - name: Build Plugin
         run: npm run build
