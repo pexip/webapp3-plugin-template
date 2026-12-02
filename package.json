@@ -14,6 +14,10 @@
   "author": "Pexip AS",
   "license": "Apache-2.0",
   "type": "module",
+  "engines": {
+    "node": "^22.19.0 || ^24.0.0 || >=26.0.0",
+    "npm": ">=10.0.0"
+  },
   "dependencies": {
     "@pexip/plugin-api": "22.4.1"
   },
