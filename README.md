@@ -1,18 +1,20 @@
-# Web App 3 Plugin: Template
+# Webapp3 Plugin: Template
 
-Template that can be used to create your own Web App 3 plugin to extend its
-functionality. For more information about how to develop Web App 3 plugins,
-visit
-[Developer Portal: Web App 3 Plugins](https://developer.pexip.com/docs/plugins/webapp-3/introduction).
+Template that can be used to create your own Webapp3 plugin to extend its
+functionality. For more information about how to develop Webapp3 plugins, visit
+[Developer Portal: Webapp3 Plugins](https://developer.pexip.com/docs/plugins/webapp-3/introduction).
 
 ## Run for development
 
 - To be able to build the plugin, you need to comply with the following versions
   or higher:
 
-  | NodeJS   | NPM      |
-  | -------- | -------- |
-  | v26.14.0 | v11.21.3 |
+  | NodeJS   | NPM     |
+  | -------- | ------- |
+  | v22.19.0 | v10.0.0 |
+
+- Change the plugin `id` in [`src/index.ts`](./src/index.ts) from
+  `plugin-template` to a unique identifier for your plugin.
 
 - Create a file `.env` in the root of the project with the following content:
 
@@ -42,11 +44,13 @@ $ npm i
 $ npm start
 ```
 
-The plugin will be served from https://localhost:5173 (visit that page and
-accept the self-signed certificates), but you should access it through the Web
-App 3 URL. You have more information about how to configure your environment in
-the
-[Developer Portal: Setup guide for plugin developers](https://developer.pexip.com/docs/plugins/webapp-3/setup-guide-for-plugin-developers).
+This opens `https://localhost:5173/webapp3/` (or the port set in
+`VITE_DEV_SERVER_PORT`) in your browser. The dev server proxies Webapp3 and its
+API from `VITE_INFINITY_TARGET` and serves a development branding manifest that
+loads your plugin from the dev server, so no manual branding setup is needed. A
+locally trusted HTTPS certificate is generated automatically with
+[mkcert](https://github.com/FiloSottile/mkcert) on the first run (it may ask for
+your password to install its local CA).
 
 ## Run tests
 
@@ -72,7 +76,7 @@ $ npm run build
 ```
 
 Congrats! Your package is ready and it will be available in the `dist` folder.
-The next step is to create a Web App 3 branding and copy `dist` into that
+The next step is to create a Webapp3 branding and copy `dist` into that
 branding.
 
 If you want to know more about how to deploy your plugin in Pexip Infinity,
