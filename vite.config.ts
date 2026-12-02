@@ -1,12 +1,20 @@
 import { defineConfig, loadEnv } from 'vite'
 import mkcert from 'vite-plugin-mkcert'
 
+const DEFAULT_DEV_SERVER_PORT = 5173
+
 // https://vitejs.dev/config/
 export default defineConfig(({ mode }) => {
-  const env = loadEnv(mode, process.cwd(), '')
+  const env: Partial<Record<string, string>> = loadEnv(mode, process.cwd(), '')
+  const {
+    VITE_DEV_SERVER_PORT: devServerPort,
+    VITE_INFINITY_TARGET: infinityTarget
+  } = env
 
-  const port = Number(env.VITE_DEV_SERVER_PORT) || 5173
-  const infinityTarget = env.VITE_INFINITY_TARGET
+  const port =
+    devServerPort === undefined || devServerPort === ''
+      ? DEFAULT_DEV_SERVER_PORT
+      : Number(devServerPort)
 
   const manifestContent = {
     images: {},
@@ -21,7 +29,7 @@ export default defineConfig(({ mode }) => {
   const manifest = JSON.stringify(manifestContent)
 
   if (mode === 'development') {
-    if (!infinityTarget) {
+    if (infinityTarget === undefined || infinityTarget === '') {
       console.error('\n❌ Configuration Error: Missing Pexip Infinity URL ❌\n')
       console.error(
         'To run the dev server, create a .env file in the project root with:\n'
@@ -40,7 +48,7 @@ export default defineConfig(({ mode }) => {
     base: './',
     build: {
       target: 'esnext',
-      rollupOptions: {
+      rolldownOptions: {
         output: {
           entryFileNames: `assets/[name].js`
         }
@@ -68,7 +76,7 @@ export default defineConfig(({ mode }) => {
     server: {
       open: '/webapp3/',
       allowedHosts: ['localhost'],
-      port: port,
+      port,
       strictPort: true,
       proxy: {
         '/api': {
