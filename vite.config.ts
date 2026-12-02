@@ -47,12 +47,7 @@ export default defineConfig(({ mode }) => {
   return {
     base: './',
     build: {
-      target: 'esnext',
-      rolldownOptions: {
-        output: {
-          entryFileNames: `assets/[name].js`
-        }
-      }
+      target: 'esnext'
     },
 
     plugins: [
