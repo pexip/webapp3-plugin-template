@@ -1,7 +1,28 @@
+import { execSync } from 'node:child_process'
 import { defineConfig, loadEnv } from 'vite'
 import mkcert from 'vite-plugin-mkcert'
+import pkg from './package.json' with { type: 'json' }
 
 const DEFAULT_DEV_SERVER_PORT = 5173
+
+const getGitHash = (): string => {
+  try {
+    return execSync('git rev-parse --short HEAD', {
+      stdio: ['ignore', 'pipe', 'ignore']
+    })
+      .toString()
+      .trim()
+  } catch {
+    return 'unknown'
+  }
+}
+
+const buildInfo = {
+  name: pkg.name,
+  version: pkg.version,
+  gitHash: getGitHash(),
+  buildDate: new Date().toISOString()
+}
 
 // https://vitejs.dev/config/
 export default defineConfig(({ mode }) => {
@@ -21,6 +42,7 @@ export default defineConfig(({ mode }) => {
     translations: {},
     plugins: [
       {
+        id: pkg.name,
         src: `https://localhost:${port}`,
         sandboxValues: ['allow-same-origin']
       }
@@ -50,8 +72,26 @@ export default defineConfig(({ mode }) => {
       target: 'esnext'
     },
 
+    define: {
+      'import.meta.env.VITE_PLUGIN_NAME': JSON.stringify(buildInfo.name),
+      'import.meta.env.VITE_PLUGIN_VERSION': JSON.stringify(buildInfo.version),
+      'import.meta.env.VITE_GIT_HASH': JSON.stringify(buildInfo.gitHash),
+      'import.meta.env.VITE_BUILD_DATE': JSON.stringify(buildInfo.buildDate)
+    },
+
     plugins: [
       mkcert(),
+      {
+        name: 'version-file',
+        apply: 'build',
+        generateBundle() {
+          this.emitFile({
+            type: 'asset',
+            fileName: 'version.json',
+            source: JSON.stringify(buildInfo, null, '\t')
+          })
+        }
+      },
       // Inline manifest.json: serve in dev
       {
         name: 'inline-manifest',

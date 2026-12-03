@@ -13,8 +13,10 @@ functionality. For more information about how to develop Webapp3 plugins, visit
   | -------- | ------- |
   | v22.19.0 | v10.0.0 |
 
-- Change the plugin `id` in [`src/index.ts`](./src/index.ts) from
-  `plugin-template` to a unique identifier for your plugin.
+- Change the `name` in [`package.json`](./package.json) from `plugin-template`
+  to a unique identifier for your plugin. This name is used as the plugin ID for
+  registration and in the development manifest, and is printed in the browser
+  console together with the version when the plugin is loaded.
 
 - Create a file `.env` in the root of the project with the following content:
 
