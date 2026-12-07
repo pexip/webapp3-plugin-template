@@ -11,6 +11,12 @@ export default [
     }
   },
   {
+    files: ['src/index.ts'],
+    rules: {
+      '@typescript-eslint/prefer-destructuring': 'off'
+    }
+  },
+  {
     ignores: ['dist', 'eslint.config.js']
   }
 ]

@@ -1,12 +1,11 @@
 import { registerPlugin } from '@pexip/plugin-api'
 
-const { env } = import.meta
 const {
   VITE_PLUGIN_NAME: pluginName,
   VITE_PLUGIN_VERSION: pluginVersion,
   VITE_GIT_HASH: gitHash,
   VITE_BUILD_DATE: buildDate
-} = env
+} = import.meta.env
 
 const [majorVersion] = pluginVersion.split('.')
 const version = Number(majorVersion)
