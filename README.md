@@ -77,7 +77,9 @@ throw new PluginError('Failed to get user info')
 
 The prefix isn't part of the `message` of the error, so you can still display it
 to the user. The logger has the methods `debug`, `info`, `warn` and `error`,
-which accept the same parameters as the `console` ones.
+which accept multiple values like the `console` ones. However, they don't
+support format specifiers such as `%s`, `%d` or `%c`, so use template literals
+instead.
 
 ## Run tests
 
