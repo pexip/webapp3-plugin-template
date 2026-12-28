@@ -11,9 +11,10 @@
   `src/index.test.ts`. TypeScript uses strict checking (`tsconfig.json`).
 - Root configuration files define Vite, ESLint, and Prettier settings.
   `.github/workflows/` contains the CI and release workflows.
-- Supported runtimes, as declared in `package.json`: Node.js
-  `^22.19.0 || ^24.0.0 || >=26.0.0` and npm `>=10.0.0`. CI currently uses
-  Node.js `26.14.0`.
+
+For supported runtime versions, check the `engines` field in
+[`package.json`](./package.json); for versions tested in CI, check
+[`.github/workflows/`](./.github/workflows/).
 
 ## Commands
 
