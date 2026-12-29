@@ -1,7 +1,7 @@
 {
-  "name": "plugin-template",
+  "name": "webapp3-plugin-template",
   "version": "1.0.0",
-  "description": "Template for creating Pexip Web App 3 plugins",
+  "description": "Template for creating Pexip Webapp3 plugins",
   "scripts": {
     "start": "vite",
     "build": "tsc --noEmit && vite build",
