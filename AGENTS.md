@@ -2,11 +2,9 @@
 
 ## Project
 
-- This repository is a Webapp3 plugin template built with TypeScript, Vite, and
+- This repository contains a Webapp3 plugin built with TypeScript, Vite, and
   `@pexip/plugin-api`.
-- It is intended to be forked. Keep changes here reusable for future plugins; in
-  a fork, adapt the implementation to that plugin's requirements rather than
-  assuming template defaults are product requirements.
+- Keep changes reusable, and adapt implementations to the plugin requirements.
 - The plugin entry point is `src/index.ts`; its Vitest test is
   `src/index.test.ts`. TypeScript uses strict checking (`tsconfig.json`).
 - Root configuration files define Vite, ESLint, and Prettier settings.
@@ -39,4 +37,4 @@ For supported runtime versions, check the `engines` field in
 - For Pexip product behavior, plugin API, compatibility, or deployment details,
   consult the [Pexip documentation](https://docs.pexip.com/) and
   [Developer Portal](https://developer.pexip.com/); do not infer product
-  requirements from this template alone.
+  requirements from repository defaults alone.
