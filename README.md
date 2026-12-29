@@ -2,7 +2,7 @@
 
 Template that can be used to create your own Webapp3 plugin to extend its
 functionality. For more information about how to develop Webapp3 plugins, visit
-[Developer Portal: Webapp3 Plugins](https://developer.pexip.com/docs/plugins/webapp-3/introduction).
+[Developer Portal: Webapp3 Plugins](https://developer.pexip.com/docs/category/web-app-3-plugins).
 
 > **Note:** Change the `name` in [`package.json`](./package.json) from
 > `webapp3-plugin-template` to a unique identifier for your plugin, following
