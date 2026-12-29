@@ -4,6 +4,12 @@ Template that can be used to create your own Webapp3 plugin to extend its
 functionality. For more information about how to develop Webapp3 plugins, visit
 [Developer Portal: Webapp3 Plugins](https://developer.pexip.com/docs/plugins/webapp-3/introduction).
 
+> **Note:** Change the `name` in [`package.json`](./package.json) from
+> `webapp3-plugin-template` to a unique identifier for your plugin, following
+> the `webapp3-plugin-<your-plugin-name>` format. This name is used as the
+> plugin ID for registration and in the development manifest, and is printed in
+> the browser console together with the version when the plugin is loaded.
+
 ## Run for development
 
 - To be able to build the plugin, you need to comply with the following versions
@@ -12,11 +18,6 @@ functionality. For more information about how to develop Webapp3 plugins, visit
   | NodeJS   | NPM     |
   | -------- | ------- |
   | v22.19.0 | v10.0.0 |
-
-- Change the `name` in [`package.json`](./package.json) from `plugin-template`
-  to a unique identifier for your plugin. This name is used as the plugin ID for
-  registration and in the development manifest, and is printed in the browser
-  console together with the version when the plugin is loaded.
 
 - Create a file `.env` in the root of the project with the following content:
 
