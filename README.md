@@ -108,5 +108,16 @@ Congrats! Your package is ready and it will be available in the `dist` folder.
 The next step is to create a Webapp3 branding and copy `dist` into that
 branding.
 
+## Available npm scripts
+
+| Script                 | Description                                                  |
+| ---------------------- | ------------------------------------------------------------ |
+| `npm start`            | Start the development server.                                |
+| `npm test`             | Run the tests with Vitest.                                   |
+| `npm run lint`         | Check the code with ESLint.                                  |
+| `npm run format`       | Format files with Prettier; this modifies files in the repo. |
+| `npm run format:check` | Check formatting without modifying files.                    |
+| `npm run build`        | Type-check the project and create the production build.      |
+
 If you want to know more about how to deploy your plugin in Pexip Infinity,
 check our [Developer Portal](https://developer.pexip.com).
